@@ -1,0 +1,103 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ site.name }}</title>
+<meta name="description" content="{% block desc %}{{ site.tagline }}{% endblock %}"><link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+<meta property="og:title" content="{{ site.name }}"><meta property="og:description" content="{{ site.tagline }}">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F3EE;--card:#fff;--ink:#202A35;--navy:#14243A;--amber:#F59E0B;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1927;--card:#182a41;--ink:#eef0f3;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Hind Siliguri',sans-serif}a{color:inherit;text-decoration:none}
+header,.hero{background:var(--navy);color:#fff}header div,main,.hero div{max-width:1140px;margin:auto;padding:14px 18px}
+header div{display:flex;gap:18px;align-items:center;flex-wrap:wrap}header b{font-size:26px;color:var(--amber)}header form{flex:1;min-width:180px}
+nav{display:flex;gap:18px;overflow-x:auto;max-width:1140px;margin:auto;padding:0 18px 10px;white-space:nowrap}
+.bar{background:var(--amber);color:#14243A;text-align:center;padding:4px}
+.hero div{padding-block:64px}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.2;margin:0;max-width:14ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:12px}
+img,.ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#8882;display:block}
+input,textarea{width:100%;padding:11px;border:1px solid #8886;border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+button,.btn{display:inline-block;background:var(--amber);color:#14243A;border:0;border-radius:8px;padding:11px 22px;font:600 16px 'Hind Siliguri',sans-serif;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.hero{background:linear-gradient(105deg,#14243A 55%,#27466f)}.hero .btn{margin-right:10px}.hero .light{background:#fff}
+.cat img,.cat .ph{border-radius:50%;width:80px;margin:auto}
+.trust{background:var(--card);border-radius:12px;padding:16px;margin-bottom:8px}
+.card{border:1px solid #8883}.cat{text-align:center;font-weight:600}
+.steps{border-left:3px solid var(--amber);padding-left:16px}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px}
+aside{background:#14243A;color:#fff;border-radius:16px;padding:14px}aside a{display:block;padding:9px;border-radius:8px}aside a:hover{background:#F59E0B;color:#14243A}
+.tabs{display:none}
+@media(max-width:700px){.layout{grid-template-columns:1fr}body{padding-bottom:70px}
+.tabs{display:flex;justify-content:space-around;position:fixed;bottom:0;left:0;right:0;background:#14243A;color:#fff;padding:14px}}
+header{position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0003}
+header input{border-radius:30px;padding-inline:18px}
+h2{font-size:24px;margin-top:32px}
+.card{border-radius:16px;transition:transform .2s,box-shadow .2s}
+a.card{position:relative}a.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #14243a30}
+a.card b{font-size:20px;color:#b45309}
+.sale{position:absolute;top:22px;left:22px;background:#F59E0B;color:#14243A;border-radius:20px;padding:0 10px;font-size:13px;font-weight:700}
+.hero{background:radial-gradient(circle at 85% 30%,#f59e0b40,transparent 35%),linear-gradient(110deg,#14243A 50%,#2b4d7a)}
+.hero div{padding-block:84px}
+.trust div{border-left:4px solid var(--amber);padding-left:12px}
+button,.btn{border-radius:30px}button:hover,.btn:hover{filter:brightness(1.08)}
+select{padding:11px;border-radius:8px;border:1px solid #8886;background:var(--card);color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tabs{z-index:6}
+.menu summary{list-style:none;cursor:pointer;font-size:28px;padding:0 8px}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:min(300px,82vw);overflow-y:auto;background:var(--card);color:var(--ink);padding:16px;box-shadow:0 0 40px #0008;z-index:20}
+header .drawer a,header .drawer button{display:block;width:100%;text-align:left;background:none;color:var(--ink);padding:12px;border-bottom:1px solid #8883;border-radius:0}
+.menu[open] summary{position:fixed;right:18px;top:12px;z-index:21;background:var(--amber);color:#14243A;border-radius:50%}
+:root[data-theme=dark]{--bg:#0f1927;--card:#182a41;--ink:#eef0f3;color-scheme:dark}
+header{background:var(--card);color:var(--ink)}header b{color:var(--amber)}header input{background:var(--bg)}
+:root{--bg:#f6f7f9}
+.card{border:0;box-shadow:0 2px 12px #0000000d}button,.btn{background:var(--amber);color:#fff}
+header .drawer button{color:var(--ink)}
+.item{position:relative;padding:10px}.item img,.item .ph{background:#f1f2f4;border-radius:14px}
+.heart{position:absolute;right:16px;top:16px;margin:0}.heart button{background:#fff;color:var(--amber);padding:2px 10px;font-size:20px}
+.sale{top:16px;left:16px;color:#fff;background:#ef4444}
+.cat{background:none;box-shadow:none;padding:4px;font-size:14px}
+.chips label{display:inline-block;border:1px solid #8886;border-radius:12px;padding:6px 16px;margin:0 6px 8px 0;cursor:pointer}
+.chips input{width:auto;margin-right:6px}.chips label:has(:checked){border-color:var(--amber);background:#f9731622}
+.tabs{background:var(--card);color:var(--ink);box-shadow:0 -4px 20px #0002;text-align:center;font-size:12px;padding:8px}
+.tabs span{display:block;font-size:22px;color:var(--amber)}
+#slider+.trust{margin:-34px 16px 0;position:relative;z-index:1;box-shadow:0 8px 24px #0002}
+.tools{display:flex;gap:6px;margin-top:6px}.tools form{margin:0}.tools button{background:var(--bg);color:var(--ink);padding:4px 12px}
+dialog{border:0;border-radius:18px;width:min(640px,94vw);background:var(--card);color:var(--ink);padding:18px}dialog::backdrop{background:#0008}
+</style>{% if site.favicon %}<link rel="icon" href="{{ site.favicon.url }}">{% endif %}<style>:root{--navy:{{ site.main_color }};--amber:{{ site.accent_color }}}</style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="{{ site.main_color }}">{% if site.search_console %}<meta name="google-site-verification" content="{{ site.search_console }}">{% endif %}</head><body>
+{% if site.announcement %}<div class="bar">{{ site.announcement }}</div>{% endif %}
+<header><div><details class="menu"><summary aria-label="Menu">⋮</summary><div class="drawer">
+<a href="/">{% t "হোম" "Home" %}</a><a href="/#categories">{% t "সব ক্যাটাগরি" "All categories" %}</a><a href="/?offers=1">{% t "বিশেষ অফার" "Special offers" %}</a>
+<a href="{% url 'account' %}">{% t "আমার অর্ডার ও উইশলিস্ট" "My orders and wishlist" %}</a><a href="{% url 'track' %}">{% t "অর্ডার ট্র্যাক" "Track order" %}</a><a href="{% url 'profile' %}">{% t "আমার অ্যাকাউন্ট" "My account" %}</a>
+<button type="button" id="dark">{% t "ডার্ক মোড" "Dark mode" %}</button><a href="/lang/{% t "en" "bn" %}/">{% t "English" "বাংলা" %}</a>
+{% for pg in pages %}<a href="{% url 'page' pg.slug %}">{{ pg.title }}</a>{% endfor %}<a href="{% url 'compare' %}">{% t "পণ্য তুলনা" "Compare products" %}</a><a href="{% url 'contact' %}">{% t "যোগাযোগ" "Contact us" %}</a>
+<button type="button" id="install" hidden>{% t "অ্যাপ ইনস্টল করুন" "Install app" %}</button><button type="button" id="share">{% t "ওয়েবসাইট শেয়ার" "Share website" %}</button>
+{% if user.is_staff %}<a href="{% url 'report' %}">Dashboard</a>{% endif %}
+{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>{% t "লগআউট" "Logout" %}</button></form>{% else %}<a href="{% url 'login' %}">{% t "লগইন" "Login" %}</a>{% endif %}
+</div></details><a href="/lang/{% t "en" "bn" %}/">{% t "English" "বাংলা" %}</a><a href="/">{% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.name }}" style="height:40px;width:auto;aspect-ratio:auto">{% else %}<b>{{ site.name }}</b>{% endif %}</a>{% for x in menus %}{% if x.place == "header" %}<a href="{{ x.url }}">{{ x.name }}</a>{% endif %}{% endfor %}<form action="/"><input name="q" placeholder="{% t "পণ্য খুঁজুন" "Search products" %}" value="{{ request.GET.q }}"></form><a href="{% url 'track' %}">{% t "অর্ডার ট্র্যাক" "Track order" %}</a>{% if user.is_authenticated %}<a href="{% url 'account' %}">{% t "অ্যাকাউন্ট" "Account" %}</a>{% else %}<a href="{% url 'login' %}">{% t "লগইন" "Login" %}</a>{% endif %}<a href="{% url 'cart' %}">{% t "কার্ট" "Cart" %} ({{ cart_count }})</a></div>
+<nav>{% for c in nav_categories %}<a href="/?c={{ c.pk }}">{{ c.name }}</a>{% endfor %}</nav></header>
+{% block hero %}{% endblock %}<main>{% for m in messages %}<p class="card" role="alert">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main>
+<main><small>{{ site.name }}: {{ site.tagline }} {{ site.phone }}</small><p>{{ site.about }}</p><p>{% for x in contacts %}{{ x.label|default:x.kind }}: {% if x.kind == "Email" %}<a href="mailto:{{ x.value }}">{{ x.value }}</a>{% elif x.kind == "Phone" %}<a href="tel:{{ x.value }}">{{ x.value }}</a>{% else %}{{ x.value }}{% endif %}<br>{% endfor %}{% for x in menus %}{% if x.place == "footer" %}<a href="{{ x.url }}">{{ x.name }}</a> &nbsp; {% endif %}{% endfor %}</p><p><a href="{% url 'contact' %}">{% t "যোগাযোগ" "Contact" %}</a> &nbsp; {% for pg in pages %}<a href="{% url 'page' pg.slug %}">{{ pg.title }}</a> &nbsp; {% endfor %}</p><p><form method="post" action="{% url 'subscribe' %}">{% csrf_token %}<input type="email" name="email" placeholder="Email" required style="max-width:260px"> <button>Subscribe</button><br><small>{% t "অফারের খবর ইমেইলে পেতে সম্মতি দিচ্ছি।" "I agree to receive offers by email." %}</small></form>{% for x in socials %}<a href="{{ x.url }}" target="_blank" rel="noopener">{{ x.name }}</a> &nbsp; {% endfor %}</p></main><script>
+const root=document.documentElement;
+try{if(localStorage.theme)root.dataset.theme=localStorage.theme}catch(e){}
+document.getElementById("dark").onclick=()=>{const dark=getComputedStyle(root).colorScheme==="dark";root.dataset.theme=dark?"light":"dark";try{localStorage.theme=root.dataset.theme}catch(e){}};
+document.getElementById("share").onclick=()=>navigator.share?navigator.share({url:location.origin}):navigator.clipboard.writeText(location.origin);
+</script>{% if site.ga_id or site.pixel_id %}<div id="trk" data-ga="{{ site.ga_id }}" data-px="{{ site.pixel_id }}" hidden style="position:fixed;left:12px;right:12px;bottom:84px;z-index:30;background:var(--card);color:var(--ink);padding:14px;border-radius:14px;box-shadow:0 8px 30px #0005">
+<p style="margin:0 0 8px">{% t "আমরা ভিজিটর পরিসংখ্যান ও বিজ্ঞাপনের জন্য কুকি ব্যবহার করতে চাই। আপনি কি রাজি?" "We would like to use cookies for visitor statistics and ads. Do you agree?" %}</p><button type="button" id="yes">{% t "রাজি" "Accept" %}</button> <button type="button" id="no" style="background:#8886">{% t "না" "Decline" %}</button></div>{% endif %}
+<dialog id="qv"><form method="dialog"><button aria-label="Close">✕</button></form><div id="qvbody"></div></dialog>
+<script>
+const qv=document.getElementById("qv");
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-quick]");
+ if(b){document.getElementById("qvbody").innerHTML=await (await fetch("/quick/"+b.dataset.quick+"/")).text();qv.showModal()}
+ else if(e.target===qv)qv.close()});
+</script><script>
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js");
+let installEvent=null;const inst=document.getElementById("install");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;if(inst)inst.hidden=false});
+if(inst)inst.onclick=async()=>{if(installEvent){installEvent.prompt();installEvent=null;inst.hidden=true}};
+(function(){const box=document.getElementById("trk");if(!box)return;let c;try{c=localStorage.consent}catch(e){}
+ function load(){const ga=box.dataset.ga,px=box.dataset.px;
+  if(ga){const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",ga)}
+  if(px){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",px);fbq("track","PageView")}}
+ if(c==="yes")load();else if(!c)box.hidden=false;
+ document.getElementById("yes").onclick=()=>{try{localStorage.consent="yes"}catch(e){}box.hidden=true;load()};
+ document.getElementById("no").onclick=()=>{try{localStorage.consent="no"}catch(e){}box.hidden=true};
+})();
+</script><div class="tabs"><a href="/"><span>⌂</span>{% t "হোম" "Home" %}</a><a href="/#categories"><span>▦</span>{% t "ক্যাটাগরি" "Categories" %}</a><a href="{% url 'cart' %}"><span>🛒</span>{% t "কার্ট" "Cart" %} ({{ cart_count }})</a><a href="{% url 'account' %}"><span>♡</span>{% t "উইশলিস্ট" "Wishlist" %}</a><a href="{% url 'profile' %}"><span>👤</span>{% t "অ্যাকাউন্ট" "Account" %}</a></div></body></html>

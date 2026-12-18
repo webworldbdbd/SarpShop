@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h1>{% t "পণ্য তুলনা" "Compare products" %}</h1>
+{% if products %}<div style="overflow-x:auto"><table class="card" style="width:100%;text-align:left;border-collapse:collapse">
+<tr><th></th>{% for p in products %}<td style="min-width:170px">{% if p.image %}<img src="{{ p.image.url }}" alt="" style="width:120px">{% endif %}<br><a href="{% url 'product' p.pk %}"><b>{{ p.name }}</b></a><form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ p.pk }}"><button>{% t "বাদ দিন" "Remove" %}</button></form></td>{% endfor %}</tr>
+<tr><th>{% t "দাম" "Price" %}</th>{% for p in products %}<td>৳{{ p.current_price }}{% if p.on_sale %} <s>৳{{ p.price }}</s>{% endif %}</td>{% endfor %}</tr>
+<tr><th>{% t "ব্র্যান্ড" "Brand" %}</th>{% for p in products %}<td>{{ p.brand|default:"-" }}</td>{% endfor %}</tr>
+<tr><th>{% t "ক্যাটাগরি" "Category" %}</th>{% for p in products %}<td>{{ p.category }}</td>{% endfor %}</tr>
+<tr><th>{% t "স্টক" "Stock" %}</th>{% for p in products %}<td>{% if p.stock %}{% t "আছে" "Available" %}{% else %}{% t "শেষ" "Out of stock" %}{% endif %}</td>{% endfor %}</tr>
+<tr><th>{% t "রং / সাইজ" "Options" %}</th>{% for p in products %}<td>{% for x in p.variants.all %}{{ x.name }}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}</td>{% endfor %}</tr>
+<tr><th>{% t "বিবরণ" "Description" %}</th>{% for p in products %}<td>{{ p.short_description|default:p.description|truncatechars:120 }}</td>{% endfor %}</tr>
+</table></div>{% else %}<p>{% t "তুলনার জন্য কোনো পণ্য নেই। পণ্যের কার্ডে ⇄ চাপুন।" "No products to compare. Tap ⇄ on a product card." %}</p>{% endif %}{% endblock %}
