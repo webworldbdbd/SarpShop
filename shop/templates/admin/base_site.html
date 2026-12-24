@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }} | SarpShop{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">SarpShop Admin</a></div>{% endblock %}
+{% block extrastyle %}{{ block.super }}<style>
+html:root{--primary:#14243A;--secondary:#14243A;--accent:#F59E0B;--header-bg:#14243A;--header-color:#fff;--header-branding-color:#F59E0B;--breadcrumbs-bg:#27466f;--button-bg:#14243A;--button-hover-bg:#27466f;--default-button-bg:#b45309;--link-fg:#b45309}
+.sarp-side{background:#1b1e36!important;padding:12px}
+.sarp-side a{display:block;color:#e6e8f5;padding:8px 10px;border-radius:8px}.sarp-side a:hover{background:#F97316;color:#fff}
+.sarp-side small{display:block;color:#9aa0c3;margin:14px 4px 4px;text-transform:uppercase}
+.sarp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.sarp-box{border:1px solid var(--hairline-color);border-radius:14px;padding:12px;background:var(--body-bg)}
+.sarp-box h2{margin:0 0 8px;font-size:16px}.sarp-box a{display:block;padding:9px 6px;border-top:1px solid var(--hairline-color)}
+.sarp-main{display:inline-block;background:#F97316;color:#fff!important;padding:12px 20px;border-radius:30px;font-weight:700}
+input[type=submit],.button{border-radius:8px}
+.module{border-radius:10px;overflow:hidden}
+</style>{% endblock %}
+{% block userlinks %}<a href="/report/">ড্যাশবোর্ড</a> / {{ block.super }}{% endblock %}

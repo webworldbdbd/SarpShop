@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<h1>{% t "আমার ঠিকানা" "My address" %}</h1><form method="post" class="card">{% csrf_token %}{{ form.as_p }}<button>{% t "সেভ করুন" "Save" %}</button></form>{% endblock %}

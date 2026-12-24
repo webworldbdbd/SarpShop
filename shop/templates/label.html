@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Label #{{ order.pk }}</title>
+<style>body{font-family:sans-serif}.l{border:2px solid #000;width:360px;padding:12px;margin:12px}h2{margin:4px 0}@media print{button{display:none}}</style>
+<div class="l"><b>Order #{{ order.pk }}</b> &nbsp; {{ order.created|date:"d M Y" }}<h2>{{ order.name }}</h2><h2>{{ order.phone }}</h2>
+<p>{{ order.address }}<br>{{ order.union }} {{ order.area }}, {{ order.district }}</p><hr>
+{% for i in order.items.all %}<div>{{ i.product.name }}{% if i.variant %} ({{ i.variant.name }}){% endif %} × {{ i.quantity }}</div>{% endfor %}<hr>
+<h2>Collect: ৳{{ collect }}</h2>{% if order.note %}<small>{{ order.note }}</small>{% endif %}</div>
+<button onclick="print()">Print</button>

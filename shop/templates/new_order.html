@@ -1,0 +1,8 @@
+{% extends "admin/base_site.html" %}{% block content %}
+<form method="post" style="max-width:640px">{% csrf_token %}
+<p><input name="name" placeholder="Customer name" required style="width:48%"> <input name="phone" placeholder="01XXXXXXXXX" required style="width:48%"></p>
+<p><input name="district" placeholder="District (e.g. Kushtia)" style="width:48%"> <input name="area" placeholder="Upazila / area" style="width:48%"></p>
+<p><input name="address" placeholder="Full address" style="width:98%"></p>
+<p>Payment <select name="payment"><option value="COD">Cash on delivery</option>{% for x in payments %}<option>{{ x }}</option>{% endfor %}</select></p>
+{% for i in rows %}<p><select name="item" style="max-width:70%"><option value="">— product —</option>{% for value, label in options %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select> × <input type="number" name="qty" value="1" min="1" style="width:70px"></p>{% endfor %}
+<input type="submit" value="Create order"></form>{% endblock %}

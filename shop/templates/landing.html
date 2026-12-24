@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}{{ page.headline|default:p.name }} | {{ site.name }}{% endblock %}
+{% block body %}<div class="two"><div>{% if p.image %}<img src="{{ p.image.url }}" alt="{% pname p %}">{% endif %}<div class="grid">{% for i in p.images.all %}<img src="{{ i.image.url }}" alt="" loading="lazy">{% endfor %}</div></div>
+<div>{% if page.offer_badge %}<span class="sale" style="position:static;display:inline-block">{{ page.offer_badge }}</span>{% endif %}<h1>{{ page.headline|default:p.name }}</h1><p>{{ page.subheadline|linebreaksbr }}</p>
+<h2>৳{{ p.current_price }}{% if p.on_sale %} <s>৳{{ p.price }}</s>{% endif %}</h2><a class="btn" href="#order">{{ page.button_text }}</a></div></div>
+{% if page.show_points and page.point_list %}<div class="card"><ul>{% for x in page.point_list %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+{% if page.show_video and page.embed_url %}<div class="card"><iframe src="{{ page.embed_url }}" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen loading="lazy" title="Video"></iframe></div>{% endif %}
+{% if page.show_reviews and reviews %}<h2>{% t "ক্রেতাদের রিভিউ" "Customer reviews" %}</h2>{% for r in reviews %}<p class="card">{{ r.get_rating_display }}<br>{{ r.text }}</p>{% endfor %}{% endif %}
+{% if page.show_faq and page.faq_list %}<h2>{% t "প্রশ্ন ও উত্তর" "Questions and answers" %}</h2>{% for q, ans in page.faq_list %}<details class="card"><summary><b>{{ q }}</b></summary><p>{{ ans }}</p></details>{% endfor %}{% endif %}
+<form id="order" method="post" class="card" style="max-width:560px;margin:24px auto">{% csrf_token %}<h2>{% t "অর্ডার করুন" "Order now" %}</h2>
+{% for e in errors %}<p style="color:#dc2626">{{ e }}</p>{% endfor %}
+<p><input name="name" value="{{ posted.name }}" placeholder="{% t "আপনার নাম" "Your name" %}" required></p><p><input name="phone" value="{{ posted.phone }}" placeholder="01XXXXXXXXX" required></p>
+<p><input name="district" value="{{ posted.district }}" placeholder="{% t "জেলা" "District" %}"></p><p><input name="area" value="{{ posted.area }}" placeholder="{% t "উপজেলা / এলাকা" "Upazila / area" %}"></p><p><input name="address" value="{{ posted.address }}" placeholder="{% t "পুরো ঠিকানা" "Full address" %}" required></p>
+{% if p.variants.all %}<div class="chips">{% for x in p.variants.all %}<label><input type="radio" name="variant" value="{{ x.pk }}" required {% if not x.stock %}disabled{% endif %}>{{ x.name }}</label>{% endfor %}</div>{% endif %}
+<p>{% t "পরিমাণ" "Quantity" %} <select name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+<p><small>{% t "ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ ঠিকানা অনুযায়ী যোগ হবে।" "Cash on delivery. Delivery charge is added by address." %}</small></p><button style="width:100%">{{ page.button_text }}</button></form>{% endblock %}
+{% block pixel %}<script>trackPixel("ViewContent",{content_name:"{{ p.name|escapejs }}",value:{{ p.current_price }},currency:"BDT"})</script>{% endblock %}

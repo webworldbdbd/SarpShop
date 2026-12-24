@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>{% t "আমার ঠিকানা" "My addresses" %}</h1>
+{% for x in saved %}<div class="card"><b>{{ x.label }}</b><br>{{ x.name }}, {{ x.phone }}<br>{{ x.address }}, {{ x.union }} {{ x.area }}, {{ x.district }}<form method="post">{% csrf_token %}<input type="hidden" name="delete" value="{{ x.pk }}"><button>{% t "মুছুন" "Delete" %}</button></form></div>{% empty %}<p>{% t "কোনো সেভ করা ঠিকানা নেই।" "No saved addresses." %}</p>{% endfor %}
+<h2>{% t "নতুন ঠিকানা" "New address" %}</h2><form method="post" class="card">{% csrf_token %}{{ form.as_p }}<button>{% t "সেভ করুন" "Save" %}</button></form>{% endblock %}
