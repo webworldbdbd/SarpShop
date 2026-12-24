@@ -1,4 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>Invoice #{{ order.pk }}</title><style>body{font-family:sans-serif;max-width:700px;margin:24px auto;padding:12px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:6px;text-align:left}</style>
-<h1>SarpShop Invoice #{{ order.pk }}</h1><p>{{ order.created|date:"d M Y" }}<br>{{ order.name }}, {{ order.phone }}<br>{{ order.address }}, {{ order.area }}, {{ order.district }}</p>
-<table><tr><th>Product</th><th>Qty</th><th>Price</th></tr>{% for i in order.items.all %}<tr><td>{{ i.product.name }}{% if i.variant %} ({{ i.variant.name }}){% endif %}</td><td>{{ i.quantity }}</td><td>৳{{ i.price }}</td></tr>{% endfor %}</table>
-<p>Delivery: ৳{{ order.delivery }}<br>Discount: ৳{{ order.discount }}<br><b>Total: ৳{{ order.total }}</b><br>Payment: {{ order.payment }}{% if order.paid %} (verified){% endif %}</p>

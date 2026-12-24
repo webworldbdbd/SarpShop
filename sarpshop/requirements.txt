@@ -1,6 +1,0 @@
-Django>=5.2,<6
-Pillow
-psycopg[binary]
-gunicorn
-whitenoise
-cloudinary
